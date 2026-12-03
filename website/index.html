@@ -31,7 +31,7 @@
         <input
           id="search"
           type="search"
-          placeholder="Enter keyword..."
+          placeholder="Enter title or identifier..."
           autocomplete="off"
         />
       </div>
@@ -44,15 +44,17 @@
         <p class="eyebrow">Static JSON API</p>
         <h2 id="api-title">Use OGI in your application</h2>
         <p>
-          Fetch the lightweight manifest, then filter titles or platform names
-          in your application. Load a canonical record by its OGI ID.
+          Fetch the lightweight manifest, then filter titles, platforms, or
+          vendor identifiers in your application. Load a canonical record by
+          its OGI ID.
         </p>
       </div>
       <div class="api-examples">
         <article>
-          <h3>Search titles</h3>
+          <h3>Search by identifier</h3>
           <pre><code>curl https://opengameinfo.github.io/ogi-web/generated/games.json \
-  | jq '[.[] | select(.name | ascii_downcase | contains("half-life"))]'</code></pre>
+  | jq '[.[] | select(any(.identifiers[];
+      .system == "steam" and .type == "appId" and .value == "70"))]'</code></pre>
         </article>
         <article>
           <h3>Get one record</h3>
