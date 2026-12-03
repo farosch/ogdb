@@ -2,7 +2,7 @@
 
 ## Project goal
 
-OGDB is a community-maintained, static database of video game metadata. Keep the
+OGI is a community-maintained, static source of video game information. Keep the
 core dependency-free and suitable for hosting on GitHub Pages.
 
 ## Repository layout

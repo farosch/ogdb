@@ -1,10 +1,10 @@
-# OGDB (Open Game Database)
+# OGI (Open Game Info)
 
-Community-maintained open database of video game metadata.
+Community-maintained open game information.
 
 ## Project status
 
-OGDB is an early prototype. The current target is **Milestone 1: trustworthy,
+OGI is an early prototype. The current target is **Milestone 1: trustworthy,
 browsable first record**: define and validate the data contract, then serve the
 validated records from the static site. See [TODO.md](TODO.md) for the detailed
 roadmap and [AGENTS.md](AGENTS.md) for repository-wide contribution guidance.
@@ -25,7 +25,7 @@ and rereleases.
 The canonical field layout is also manifested in [fixtures/](fixtures/), with
 complete and minimal valid records plus focused invalid examples.
 
-The canonical `id` identifies an OGDB record, while `identifiers` preserves
+The canonical `id` identifies an OGI record, while `identifiers` preserves
 vendor, platform, store, cartridge, or catalog codes that external applications
 can query. For example, an emulator can use a code read from a game image to
 locate the matching record without treating that code as the canonical ID.

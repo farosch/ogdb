@@ -1,4 +1,4 @@
-# OGDB roadmap
+# OGI roadmap
 
 ## Milestone 1: trustworthy, browsable first record
 
@@ -128,7 +128,7 @@ Acceptance criteria:
 
 - How should ID collisions be handled when two unrelated games share a title
   and release year?
-- Is OGDB modeling a game, an edition, and a release separately?
+- Is OGI modeling a game, an edition, and a release separately?
 - Which initial fields are required versus optional?
 - What license and citation standard applies to imported metadata?
 - How should aliases and regional release titles be represented?

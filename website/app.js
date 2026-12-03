@@ -60,7 +60,7 @@ function renderGame(game) {
       <h2>${escapeHtml(game.name)}</h2>
       <p>${escapeHtml(game.description ?? "Description unavailable.")}</p>
       <dl>
-        ${field("OGDB ID", game.id)}
+        ${field("OGI ID", game.id)}
         ${field("Developers", displayList(game.developers))}
         ${field("Publishers", displayList(game.publishers))}
         ${field("Platforms", displayList(game.platforms))}

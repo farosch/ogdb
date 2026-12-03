@@ -39,7 +39,7 @@
       "regions": ["EU"]
     }
   ],
-  "description": "A complete fixture demonstrating the default OGDB layout.",
+  "description": "A complete fixture demonstrating the default OGI layout.",
   "assets": {
     "icon": {
       "uri": "https://example.invalid/icon.jpg",
