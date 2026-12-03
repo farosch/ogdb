@@ -1,1 +1,37 @@
-<!doctype html><html><head><meta charset="utf-8"><title>OGDB</title></head><body><h1>Open Games Database</h1><p>Static GitHub Pages frontend.</p></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Community-maintained open database of video game metadata."
+    />
+    <title>ogdb - open game plattform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>ogdb</h1>
+      <p class="subtitle">open game plattform</p>
+      <p class="lede">
+        A clean, open index of games. Browse the archive or consume the same
+        records directly as JSON.
+      </p>
+      <div class="toolbar">
+        <label for="search" hidden>Search games</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Enter keyword..."
+          autocomplete="off"
+        />
+        <span id="result-count" class="status" aria-live="polite"></span>
+      </div>
+    </header>
+    <main id="content">
+      <p class="status">Loading games…</p>
+    </main>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
