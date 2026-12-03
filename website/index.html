@@ -12,9 +12,17 @@
   </head>
   <body>
     <header>
-      <h1>ogi</h1>
+      <div class="hero-title">
+        <h1 aria-label="ogi">
+          <span class="wordmark-o" aria-hidden="true">o</span><span
+            class="wordmark-g"
+            aria-hidden="true"
+            >g</span
+          ><span class="wordmark-i" aria-hidden="true">i</span>
+        </h1>
+      </div>
       <p class="subtitle">open game info</p>
-      <p class="lede">
+      <p class="lede" id="site-description">
         A clean, open index of games. Browse the archive or consume the same
         records directly as JSON.
       </p>
@@ -26,12 +34,38 @@
           placeholder="Enter keyword..."
           autocomplete="off"
         />
-        <span id="result-count" class="status" aria-live="polite"></span>
       </div>
     </header>
     <main id="content">
       <p class="status">Loading games…</p>
     </main>
+    <section class="api-guide" aria-labelledby="api-title">
+      <div>
+        <p class="eyebrow">Static JSON API</p>
+        <h2 id="api-title">Use OGI in your application</h2>
+        <p>
+          Fetch the lightweight manifest, then filter titles or platform names
+          in your application. Load a canonical record by its OGI ID.
+        </p>
+      </div>
+      <div class="api-examples">
+        <article>
+          <h3>Search titles</h3>
+          <pre><code>curl https://opengameinfo.github.io/ogi-web/generated/games.json \
+  | jq '[.[] | select(.name | ascii_downcase | contains("half-life"))]'</code></pre>
+        </article>
+        <article>
+          <h3>Get one record</h3>
+          <pre><code>curl https://opengameinfo.github.io/ogi-web/games/half-life-1998.json</code></pre>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <small>
+        © 2026 Open Game Info ·
+        <a href="https://github.com/opengameinfo" rel="noreferrer">GitHub</a>
+      </small>
+    </footer>
     <script src="app.js" type="module"></script>
   </body>
 </html>

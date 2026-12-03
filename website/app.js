@@ -1,6 +1,6 @@
 const content = document.querySelector("#content");
 const search = document.querySelector("#search");
-const resultCount = document.querySelector("#result-count");
+const siteDescription = document.querySelector("#site-description");
 
 const escapeHtml = (value) =>
   String(value)
@@ -23,7 +23,6 @@ function listGames() {
       .includes(query),
   );
 
-  resultCount.textContent = `${filtered.length} game${filtered.length === 1 ? "" : "s"}`;
   content.innerHTML = filtered.length
     ? `<div class="game-grid">${filtered
         .map(
@@ -92,13 +91,11 @@ async function route() {
   const match = location.hash.match(/^#game=(.+)$/);
   if (match) {
     search.hidden = true;
-    resultCount.hidden = true;
     await showGame(decodeURIComponent(match[1]));
     return;
   }
 
   search.hidden = false;
-  resultCount.hidden = false;
   listGames();
 }
 
@@ -109,6 +106,7 @@ async function initialize() {
       throw new Error("Unable to load the game index.");
     }
     games = await response.json();
+    siteDescription.textContent = `A clean, open index of ${games.length} game${games.length === 1 ? "" : "s"}. Browse the archive or consume the same records directly as JSON.`;
     search.addEventListener("input", listGames);
     window.addEventListener("hashchange", () => route().catch(showError));
     await route();

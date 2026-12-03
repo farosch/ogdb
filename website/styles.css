@@ -26,7 +26,9 @@ body {
 }
 
 header,
-main {
+main,
+.api-guide,
+footer {
   width: min(72rem, calc(100% - 2rem));
   margin-inline: auto;
 }
@@ -43,13 +45,42 @@ h2 {
 }
 
 h1 {
+  display: block;
   max-width: 52rem;
-  font-size: clamp(2.45rem, 8vw, 5.25rem);
-  line-height: 0.98;
+  font-size: clamp(4.9rem, 16vw, 10.5rem);
+  line-height: 1;
+  margin: 0;
+  padding-bottom: 0.18em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+h1 span {
+  position: relative;
+  display: inline-block;
+}
+
+.wordmark-g {
+  margin-left: -0.20em;
+}
+
+.wordmark-i {
+  margin-left: -0.28em;
+  transform: scaleX(0.9);
+  transform-origin: center;
+  z-index: 1;
+}
+
+.hero-title {
+  display: grid;
+  justify-items: start;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .subtitle {
-  margin: -0.25rem 0 1.25rem;
+  display: block;
+  margin: 0.75rem 0 0;
   color: #a9b7c8;
   font-size: clamp(1rem, 2.7vw, 1.45rem);
   font-weight: 550;
@@ -180,6 +211,52 @@ input:focus {
   font-size: clamp(1.8rem, 5vw, 3rem);
 }
 
+.api-guide {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.api-guide h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.api-guide > div > p:not(.eyebrow) {
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.api-examples {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.api-examples article {
+  width: 100%;
+  min-width: 0;
+}
+
+.api-examples h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.api-examples p {
+  margin-bottom: 0;
+}
+
+footer {
+  padding: 0 0 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 dl {
   display: grid;
   grid-template-columns: minmax(8rem, 0.3fr) 1fr;
@@ -206,6 +283,9 @@ dd {
 }
 
 pre {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   padding: 1rem;
   border-radius: 0.6rem;
@@ -213,6 +293,8 @@ pre {
   background: #070a0f;
   color: #b8e6d8;
   font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 36rem) {
@@ -223,6 +305,11 @@ pre {
   .toolbar {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .api-guide {
+    grid-template-columns: 1fr;
+    padding-block: 2rem;
   }
 
   dl {
