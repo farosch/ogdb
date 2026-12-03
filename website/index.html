@@ -57,8 +57,23 @@
       .system == "steam" and .type == "appId" and .value == "70"))]'</code></pre>
         </article>
         <article>
+          <h3>Search by title</h3>
+          <pre><code>curl https://opengameinfo.github.io/ogi-web/generated/games.json \
+  | jq '[.[] | select(.name | ascii_downcase | contains("half-life"))]'</code></pre>
+        </article>
+        <article>
+          <h3>Filter by platform</h3>
+          <pre><code>curl https://opengameinfo.github.io/ogi-web/generated/games.json \
+  | jq '[.[] | select(.platforms | index("PC"))]'</code></pre>
+        </article>
+        <article>
           <h3>Get one record</h3>
           <pre><code>curl https://opengameinfo.github.io/ogi-web/games/half-life-1998.json</code></pre>
+        </article>
+        <article>
+          <h3>List game names and IDs</h3>
+          <pre><code>curl https://opengameinfo.github.io/ogi-web/generated/games.json \
+  | jq -r '.[] | "\(.name) \t\(.id)"'</code></pre>
         </article>
       </div>
     </section>

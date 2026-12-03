@@ -63,6 +63,7 @@ def build(source: Path) -> None:
                 "name": record["name"],
                 "platforms": record.get("platforms", []),
                 "genres": record.get("genres", []),
+                "identifiers": record.get("identifiers", []),
                 "releases": record.get("releases", []),
                 "path": f"games/{record['id']}.json",
             }

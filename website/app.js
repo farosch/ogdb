@@ -17,7 +17,19 @@ let games = [];
 function listGames() {
   const query = search.value.trim().toLowerCase();
   const filtered = games.filter((game) =>
-    [game.name, game.id, ...game.platforms, ...game.genres]
+    [
+      game.name,
+      game.id,
+      ...game.platforms,
+      ...game.genres,
+      ...game.identifiers.flatMap((identifier) => [
+        identifier.system,
+        identifier.type,
+        identifier.value,
+        ...(identifier.platforms ?? []),
+        ...(identifier.regions ?? []),
+      ]),
+    ]
       .join(" ")
       .toLowerCase()
       .includes(query),
