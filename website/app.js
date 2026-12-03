@@ -17,10 +17,20 @@ let showingJson = false;
 let showcaseTimer = null;
 let showcaseGames = [];
 
-const SHOWCASE_SIZE = 6;
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
+
+function showcaseSize() {
+  const sampleGrid = content.querySelector(".game-grid");
+  if (sampleGrid) {
+    const columns = getComputedStyle(sampleGrid).gridTemplateColumns.split(" ").length;
+    return columns * 2;
+  }
+  const availableWidth = Math.min(window.innerWidth - 32, 1152);
+  const columns = Math.max(1, Math.floor(availableWidth / 272));
+  return Math.min(columns * 2, games.length);
+}
 
 function emptyValue() {
   return '<span class="empty-value">Unknown</span>';
@@ -132,11 +142,11 @@ function startShowcase() {
   }
   showcaseGames = shuffle(games).slice(
     0,
-    Math.min(SHOWCASE_SIZE, games.length),
+    Math.min(showcaseSize(), games.length),
   );
   renderGameGrid(showcaseGames, true);
 
-  if (prefersReducedMotion.matches || games.length <= SHOWCASE_SIZE) {
+  if (prefersReducedMotion.matches || games.length <= showcaseGames.length) {
     return;
   }
   let nextIndex = Math.floor(Math.random() * showcaseGames.length);
@@ -517,6 +527,15 @@ async function initialize() {
     games = await response.json();
     siteDescription.textContent = `A clean, open index of ${games.length} game${games.length === 1 ? "" : "s"}. Browse the archive or consume the same records directly as JSON.`;
     search.addEventListener("input", listGames);
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!location.hash.match(/^#game=/) && !search.value.trim()) {
+          startShowcase();
+        }
+      }, 150);
+    });
     window.addEventListener("hashchange", () => route().catch(showError));
     await route();
   } catch (error) {
