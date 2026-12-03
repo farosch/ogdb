@@ -1,65 +1,56 @@
-# OGI (Open Game Info)
+# OGI Web
 
-Community-maintained open game information.
+Responsive static website for **Open Game Info (OGI)**.
 
-## Project status
+Canonical game records, fixtures, and data validation live in
+[opengameinfo/ogi-data](https://github.com/opengameinfo/ogi-data). This
+repository owns only the browser experience, build integration, and GitHub
+Pages deployment.
 
-OGI is an early prototype. The current target is **Milestone 1: trustworthy,
-browsable first record**: define and validate the data contract, then serve the
-validated records from the static site. See [TODO.md](TODO.md) for the detailed
-roadmap and [AGENTS.md](AGENTS.md) for repository-wide contribution guidance.
+## Local development
 
-## Features
-- JSON file per game
-- Searchable GitHub Pages frontend
-- API-ready structure
-- Community contributions via Pull Requests
+Clone `ogi-data` next to this repository:
 
-## Proposed record format
-
-[website/games/half-life-1998.json](website/games/half-life-1998.json)
-demonstrates the proposed version 1 schema. It covers identity, credits, release metadata,
-classification, description, artwork, website, and relationships to remakes
-and rereleases.
-
-The canonical field layout is also manifested in [fixtures/](fixtures/), with
-complete and minimal valid records plus focused invalid examples.
-
-The canonical `id` identifies an OGI record, while `identifiers` preserves
-vendor, platform, store, cartridge, or catalog codes that external applications
-can query. For example, an emulator can use a code read from a game image to
-locate the matching record without treating that code as the canonical ID.
-Each identifier can be scoped to the applicable `platforms` and `regions`.
-
-A remake or rerelease is a separate record with its own platform subset and
-vendor identifiers. `remakes` and `rereleases` link those records by canonical
-ID. Series membership and chronological relationships use `gamesSeries`,
-`predecessor`, and `successor`.
-
-Before treating this as stable, Milestone 1 will formalize required fields,
-controlled values, asset references, and relationship types. Records use a
-repository-owned, cross-platform ID in lowercase slug form, with the release
-year as a disambiguator. The ID is also the JSON filename, for example
-`half-life-1998`.
-
-## Structure
+```text
+C:\Source\ogi-web\
+C:\Source\ogi-data\
 ```
+
+Build the deployment artifact:
+
+```sh
+python scripts/build_site.py ..\ogi-data\games
+```
+
+Then serve the `website/` directory with any static HTTP server.
+
+The build creates:
+
+```text
 website/
-  games/
-  generated/ (build output)
-.github/workflows/
+  games/       # deployment-only copies of ogi-data records
+  generated/
+    games.json # browse/search manifest
 ```
 
-## Example API
+Both generated directories are ignored by Git.
 
-```
-GET /games/half-life-1998.json
+## Pages
+
+The Pages workflow checks out `opengameinfo/ogi-data`, runs the build script, and
+publishes only the resulting static artifact. A game record is available at a
+path such as:
+
+```text
+/games/half-life-1998.json
 ```
 
-Run `python scripts/build_site.py`, then serve `website/` with any static HTTP
-server for local development. Canonical records already live under
-`website/games/`; the build only generates `generated/games.json`, which is not
-hand-maintained.
+The deployed site is hosted at:
+
+```text
+https://opengameinfo.github.io/ogi-web/
+```
 
 ## License
+
 MIT
