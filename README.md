@@ -35,6 +35,10 @@ website/
 
 Both generated directories are ignored by Git.
 
+Game detail pages present all available record metadata in structured sections.
+The code icon in the detail card switches between that presentation and the
+pretty-printed source JSON without leaving the page.
+
 ## Pages
 
 The Pages workflow checks out `opengameinfo/ogi-data`, runs the build script, and
