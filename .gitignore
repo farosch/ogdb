@@ -3,3 +3,5 @@ website/games/
 website/generated/
 __pycache__/
 *.py[cod]
+.venv/
+.venv/
