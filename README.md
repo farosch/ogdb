@@ -7,6 +7,12 @@ Canonical game records, fixtures, and data validation live in
 repository owns only the browser experience, build integration, and GitHub
 Pages deployment.
 
+The deployed site is hosted at [https://opengameinfo.github.io/ogi-web/](https://opengameinfo.github.io/ogi-web/):
+
+```text
+https://opengameinfo.github.io/ogi-web/
+```
+
 ## Local development
 
 Clone `ogi-data` next to this repository:
@@ -47,12 +53,6 @@ path such as:
 
 ```text
 /games/half-life-1998.json
-```
-
-The deployed site is hosted at [https://opengameinfo.github.io/ogi-web/](https://opengameinfo.github.io/ogi-web/):
-
-```text
-https://opengameinfo.github.io/ogi-web/
 ```
 
 ## License
