@@ -1,3 +1,5 @@
 data-source/
 website/games/
 website/generated/
+__pycache__/
+*.py[cod]
