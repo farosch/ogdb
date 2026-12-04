@@ -60,10 +60,18 @@ function gameCard(game, index = 0, animated = false) {
       style="--card-index: ${index}"
     >
       <h2>${escapeHtml(game.name)}</h2>
-      <div class="game-card-platforms">${renderPlatforms(platforms)}</div>
-      <p class="meta game-card-description">${escapeHtml(
-        displayList(genres),
-      )}</p>
+      ${
+        platforms.length
+          ? `<div class="game-card-platforms">${renderPlatforms(platforms)}</div>`
+          : ""
+      }
+      ${
+        genres.length
+          ? `<p class="meta game-card-description">${escapeHtml(
+              genres.join(", "),
+            )}</p>`
+          : ""
+      }
     </a>`;
 }
 
@@ -224,7 +232,10 @@ function platformBadge(platform) {
   } else if (lower.includes("playstation")) {
     brand = "playstation";
     const version = value.match(/\d+|portable|vita/i)?.[0] ?? "";
-    mark = `PS${version.toLowerCase() === "vita" ? "V" : version.toUpperCase()}`;
+    mark =
+      version.toLowerCase() === "portable"
+        ? "PSP"
+        : `PS${version.toLowerCase() === "vita" ? "V" : version.toUpperCase()}`;
   } else if (lower.includes("xbox")) {
     brand = "xbox";
     mark = lower.includes("360")
@@ -237,6 +248,9 @@ function platformBadge(platform) {
   } else if (lower.includes("nintendo switch")) {
     brand = "switch";
     mark = lower.includes("2") ? "NS2" : "NS";
+  } else if (lower.includes("nintendo ds") || lower === "ds") {
+    brand = "nintendo";
+    mark = "DS";
   } else if (lower.includes("nintendo")) {
     brand = "nintendo";
   } else if (lower.includes("macos") || lower.includes("mac os")) {
@@ -263,31 +277,6 @@ function renderPlatforms(platforms) {
     : emptyValue();
 }
 
-function ratingBadge(rating) {
-  const system = escapeHtml(rating.system);
-  const value = escapeHtml(rating.value);
-  const systemClass = String(rating.system).toLowerCase().replaceAll(/[^a-z]/g, "");
-  const systemLabel =
-    systemClass === "esrb"
-      ? `<span class="rating-mark rating-mark-esrb" aria-hidden="true">${value}</span>`
-      : systemClass === "pegi"
-        ? `<span class="rating-mark rating-mark-pegi" aria-hidden="true">${value}</span>`
-        : `<span class="rating-mark" aria-hidden="true">${value}</span>`;
-  return `
-    <div class="rating-badge rating-${systemClass}">
-      ${systemLabel}
-      <span><strong>${system}</strong><span>${escapeHtml(
-        displayList(rating.regions ?? []),
-      )}</span></span>
-    </div>`;
-}
-
-function renderRatings(ratings) {
-  return Array.isArray(ratings) && ratings.length
-    ? `<div class="rating-list">${ratings.map(ratingBadge).join("")}</div>`
-    : emptyValue();
-}
-
 function renderReleases(releases) {
   if (!Array.isArray(releases) || releases.length === 0) {
     return emptyValue();
@@ -299,12 +288,11 @@ function renderReleases(releases) {
           <time datetime="${escapeHtml(release.date)}">${escapeHtml(
             release.date,
           )}</time>
-          <div>
-            ${renderPlatforms(release.platforms)}
-            <p class="region-list">${escapeHtml(
-              displayList(release.regions ?? []),
-            )}</p>
-          </div>
+          ${
+            Array.isArray(release.platforms) && release.platforms.length
+              ? `<div>${renderPlatforms(release.platforms)}</div>`
+              : ""
+          }
         </div>`,
     )
     .join("")}</div>`;
@@ -367,17 +355,6 @@ function renderSingleRelationship(value) {
   return renderRelationships([value]);
 }
 
-function renderAssets(assets) {
-  if (!assets || typeof assets !== "object") {
-    return emptyValue();
-  }
-  const entries = Object.entries(assets).map(([name, value]) => {
-    const count = Array.isArray(value) ? value.length : value ? 1 : 0;
-    return `<li><span>${escapeHtml(name)}</span><strong>${count}</strong></li>`;
-  });
-  return `<ul class="asset-summary">${entries.join("")}</ul>`;
-}
-
 function detailSection(title, value, className = "") {
   return `
     <section class="detail-section ${className}">
@@ -386,64 +363,102 @@ function detailSection(title, value, className = "") {
     </section>`;
 }
 
+function infoRows(game) {
+  const rows = [];
+  const addValues = (label, values) => {
+    if (Array.isArray(values) && values.length) {
+      rows.push(
+        `<dt>${escapeHtml(label)}</dt><dd><ul>${renderValues(values)}</ul></dd>`,
+      );
+    }
+  };
+  const addHtml = (label, value) => {
+    if (value) {
+      rows.push(`<dt>${escapeHtml(label)}</dt><dd>${value}</dd>`);
+    }
+  };
+
+  addValues("Developers", game.developers);
+  addValues("Publishers", game.publishers);
+  addValues("Genres", game.genres);
+  addValues("Modes", game.modes);
+  addValues("Series", game.gamesSeries);
+  addHtml("Website", safeUrl(game.website) ? renderLinks(game) : null);
+  addHtml(
+    "Predecessor",
+    game.predecessor ? renderSingleRelationship(game.predecessor) : null,
+  );
+  addHtml(
+    "Successor",
+    game.successor ? renderSingleRelationship(game.successor) : null,
+  );
+  addHtml(
+    "Remakes",
+    Array.isArray(game.remakes) && game.remakes.length
+      ? `<div class="relationship-list">${renderRelationships(game.remakes)}</div>`
+      : null,
+  );
+  addHtml(
+    "Rereleases",
+    Array.isArray(game.rereleases) && game.rereleases.length
+      ? `<div class="relationship-list">${renderRelationships(game.rereleases)}</div>`
+      : null,
+  );
+  return rows.join("");
+}
+
 function renderStructuredGame(game) {
-  const description = game.description
-    ? `<p class="description">${escapeHtml(game.description)}</p>`
-    : emptyValue();
+  const info = infoRows(game);
   const identifierValues = game.identifiers ?? [];
   const releaseValues = game.releases ?? [];
-  const ratingValues = game.ratings ?? [];
   return `
     <div class="detail-title">
       <div>
         <h2>${escapeHtml(game.name)}</h2>
-        ${renderPlatforms(game.platforms)}
+        ${
+          Array.isArray(game.platforms) && game.platforms.length
+            ? renderPlatforms(game.platforms)
+            : ""
+        }
       </div>
     </div>
     <div class="detail-grid">
-      ${detailSection("About", description, "detail-section-wide")}
-      ${detailSection(
-        "Credits",
-        `<dl class="compact-list">
-          <dt>Developers</dt><dd><ul>${renderValues(game.developers)}</ul></dd>
-          <dt>Publishers</dt><dd><ul>${renderValues(game.publishers)}</ul></dd>
-        </dl>`,
-      )}
-      ${detailSection(
-        "Classification",
-        `<dl class="compact-list">
-          <dt>Genres</dt><dd><ul>${renderValues(game.genres)}</ul></dd>
-          <dt>Modes</dt><dd><ul>${renderValues(game.modes)}</ul></dd>
-          <dt>Languages</dt><dd><ul>${renderValues(game.languages)}</ul></dd>
-          <dt>Tags</dt><dd><ul>${renderValues(game.tags)}</ul></dd>
-        </dl>`,
-      )}
-      ${detailSection("Releases", renderReleases(releaseValues), "detail-section-wide")}
-      ${detailSection("Ratings", renderRatings(ratingValues))}
-      ${detailSection(
-        "Series",
-        `<ul>${renderValues(game.gamesSeries)}</ul>`,
-      )}
-      ${detailSection(
-        "Identifiers",
-        renderIdentifiers(identifierValues),
-        "detail-section-wide",
-      )}
-      ${detailSection("Website", renderLinks(game))}
-      ${detailSection(
-        "Related games",
-        `<dl class="compact-list">
-          <dt>Predecessor</dt><dd>${renderSingleRelationship(game.predecessor)}</dd>
-          <dt>Successor</dt><dd>${renderSingleRelationship(game.successor)}</dd>
-          <dt>Remakes</dt><dd><div class="relationship-list">${renderRelationships(
-            game.remakes,
-          )}</div></dd>
-          <dt>Rereleases</dt><dd><div class="relationship-list">${renderRelationships(
-            game.rereleases,
-          )}</div></dd>
-        </dl>`,
-      )}
-      ${detailSection("Assets", renderAssets(game.assets))}
+      ${
+        game.description
+          ? detailSection(
+              "About",
+              `<p class="description">${escapeHtml(game.description)}</p>`,
+              "detail-section-wide",
+            )
+          : ""
+      }
+      ${
+        info
+          ? detailSection(
+              "Info",
+              `<dl class="compact-list">${info}</dl>`,
+              "detail-section-wide",
+            )
+          : ""
+      }
+      ${
+        releaseValues.length
+          ? detailSection(
+              "Releases",
+              renderReleases(releaseValues),
+              "detail-section-wide",
+            )
+          : ""
+      }
+      ${
+        identifierValues.length
+          ? detailSection(
+              "Identifiers",
+              renderIdentifiers(identifierValues),
+              "detail-section-wide",
+            )
+          : ""
+      }
     </div>`;
 }
 
