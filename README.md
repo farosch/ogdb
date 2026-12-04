@@ -49,7 +49,7 @@ path such as:
 /games/half-life-1998.json
 ```
 
-The deployed site is hosted at:
+The deployed site is hosted at [https://opengameinfo.github.io/ogi-web/](https://opengameinfo.github.io/ogi-web/):
 
 ```text
 https://opengameinfo.github.io/ogi-web/
