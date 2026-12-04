@@ -251,6 +251,9 @@ function platformBadge(platform) {
   } else if (lower.includes("nintendo ds") || lower === "ds") {
     brand = "nintendo";
     mark = "DS";
+  } else if (lower.includes("nintendo 64")) {
+    brand = "nintendo";
+    mark = "N64";
   } else if (lower.includes("nintendo")) {
     brand = "nintendo";
   } else if (lower.includes("macos") || lower.includes("mac os")) {
