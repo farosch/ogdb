@@ -2,6 +2,11 @@ name: Deploy Pages
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [ogi-data-updated]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
 permissions:
   contents: read
   pages: write
