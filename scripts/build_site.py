@@ -31,6 +31,49 @@ def load_records(source: Path) -> list[dict]:
         if record_id in seen_ids:
             raise ValueError(f"{path}: duplicate id {record_id!r}")
 
+        required = {
+            "id",
+            "name",
+            "identifiers",
+            "developers",
+            "publishers",
+            "releases",
+            "platforms",
+            "genres",
+            "modes",
+            "ratings",
+            "description",
+            "assets",
+            "website",
+            "gamesSeries",
+            "predecessor",
+            "successor",
+            "remakes",
+            "rereleases",
+        }
+        missing = required.difference(record)
+        if missing:
+            raise ValueError(f"{path}: missing field(s): {', '.join(sorted(missing))}")
+        unsupported = {"tags", "languages"}.intersection(record)
+        if unsupported:
+            raise ValueError(
+                f"{path}: unsupported field(s): {', '.join(sorted(unsupported))}"
+            )
+
+        assets = record.get("assets")
+        if not isinstance(assets, dict):
+            raise ValueError(f"{path}: assets must be an object")
+        if not set(assets) <= {"icon", "splash"}:
+            raise ValueError(f"{path}: unsupported asset field")
+        for asset_name, asset in assets.items():
+            if not isinstance(asset, dict):
+                raise ValueError(f"{path}: assets.{asset_name} must be an object")
+            for field in ("uri", "source"):
+                if not isinstance(asset.get(field), str) or not asset[field].strip():
+                    raise ValueError(
+                        f"{path}: assets.{asset_name}.{field} must be a string"
+                    )
+
         platforms = set(record.get("platforms", []))
         for collection in ("identifiers", "releases"):
             for item in record.get(collection, []):
