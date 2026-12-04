@@ -13,6 +13,33 @@ jobs:
       - name: Check out public OGI data
         run: git clone --depth 1 --branch main https://github.com/opengameinfo/ogi-data.git data-source
       - name: Build static site
-        run: python scripts/build_site.py data-source/games
+        run: |
+          python scripts/build_site.py data-source/games | tee "$RUNNER_TEMP/web-build-report.txt"
+      - name: Publish build summary
+        if: always()
+        run: |
+          source_count=$(find data-source/games -type f -name '*.json' | wc -l)
+          output_count=$(find website/games -type f -name '*.json' | wc -l)
+          {
+            echo "## OGI Web validation"
+            echo
+            echo "| Item | Count |"
+            echo "| --- | ---: |"
+            echo "| Source game records | $source_count |"
+            echo "| Published game records | $output_count |"
+            echo
+            echo "### Build output"
+            echo
+            echo '```text'
+            cat "$RUNNER_TEMP/web-build-report.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload build report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-validation-report
+          path: ${{ runner.temp }}/web-build-report.txt
+          if-no-files-found: warn
       - name: Check for diff errors
         run: git diff --check

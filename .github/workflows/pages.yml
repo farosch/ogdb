@@ -25,7 +25,29 @@ jobs:
         run: git clone --depth 1 --branch main https://github.com/opengameinfo/ogi-data.git data-source
       - uses: actions/configure-pages@v5
       - name: Build static data and index
-        run: python scripts/build_site.py data-source/games
+        run: |
+          python scripts/build_site.py data-source/games | tee "$RUNNER_TEMP/pages-build-report.txt"
+      - name: Publish deployment summary
+        if: success()
+        run: |
+          source_count=$(find data-source/games -type f -name '*.json' | wc -l)
+          output_count=$(find website/games -type f -name '*.json' | wc -l)
+          {
+            echo "## Pages deployment"
+            echo
+            echo "| Item | Count |"
+            echo "| --- | ---: |"
+            echo "| Source game records | $source_count |"
+            echo "| Published game records | $output_count |"
+            echo
+            echo "### Build output"
+            echo
+            echo '```text'
+            cat "$RUNNER_TEMP/pages-build-report.txt"
+            echo '```'
+            echo
+            echo "Deployment target: https://opengameinfo.github.io/ogi-web/"
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website
