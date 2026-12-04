@@ -1,13 +1,11 @@
 name: Validate website
 on: [push, pull_request]
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Check out public OGI data
@@ -36,7 +34,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload build report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-validation-report
           path: ${{ runner.temp }}/web-build-report.txt

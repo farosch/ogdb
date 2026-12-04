@@ -11,19 +11,17 @@ permissions:
   contents: read
   pages: write
   id-token: write
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Check out public OGI data
         run: git clone --depth 1 --branch main https://github.com/opengameinfo/ogi-data.git data-source
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Build static data and index
         run: |
           python scripts/build_site.py data-source/games | tee "$RUNNER_TEMP/pages-build-report.txt"
@@ -48,7 +46,7 @@ jobs:
             echo
             echo "Deployment target: https://opengameinfo.github.io/ogi-web/"
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: website
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
